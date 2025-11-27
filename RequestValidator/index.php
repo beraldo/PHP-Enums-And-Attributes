@@ -46,6 +46,6 @@ $userRequest4->name = 'Paul Adams';
 $userRequest4->email = 'paul.adams@example.com';
 $userRequest4->type = 'manager';
 
-// valid request
+// will fail because type is not a valid enum value
 crateUser($userRequest4);
 
