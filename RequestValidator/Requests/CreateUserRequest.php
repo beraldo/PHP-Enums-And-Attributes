@@ -2,8 +2,9 @@
 
 namespace Requests;
 
-use Attributes\Required;
+use Attributes\Email;
 use Attributes\EnumType;
+use Attributes\Required;
 use Enums\UserType;
 
 class CreateUserRequest
@@ -12,8 +13,9 @@ class CreateUserRequest
     public string $name;
 
     #[Required]
+    #[Email]
     public string $email;
 
     #[EnumType(UserType::class)]
-    public UserType $type;
+    public string $type;
 }

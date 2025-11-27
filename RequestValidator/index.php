@@ -19,7 +19,7 @@ function crateUser(CreateUserRequest $userRequest): void
 $userRequest1 = new CreateUserRequest();
 $userRequest1->name = 'John Doe';
 $userRequest1->email = 'john.doe@example.com';
-$userRequest1->type = UserType::EDITOR;
+$userRequest1->type = 'editor';
 
 // valid request
 crateUser($userRequest1);
@@ -28,7 +28,16 @@ crateUser($userRequest1);
 $userRequest2 = new CreateUserRequest();
 $userRequest2->name = 'Mary Jane';
 $userRequest2->email = '';
-$userRequest2->type = UserType::ADMIN;
+$userRequest2->type = 'admin';
 
 // will fail because email is required
 crateUser($userRequest2);
+
+$userRequest2 = new CreateUserRequest();
+$userRequest2->name = 'Josh Smith';
+$userRequest2->email = 'my-fake-email';
+$userRequest2->type = 'admin';
+
+// will fail because email is invalid
+crateUser($userRequest2);
+

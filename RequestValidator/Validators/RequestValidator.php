@@ -2,6 +2,7 @@
 
 namespace Validators;
 
+use Attributes\Email;
 use Attributes\EnumType;
 use Attributes\Required;
 use ReflectionObject;
@@ -22,13 +23,19 @@ class RequestValidator
                 throw new Exception("The '{$property->getName()}' field is required.");
             }
 
+            // Validate Email fields
+            if (self::hasAttribute($property, Email::class) && filter_var($value, FILTER_VALIDATE_EMAIL) === false) {
+                throw new Exception("The '{$property->getName()}' field is an invalid email.");
+            }
+
             // Validate Enum type
             $enumAttr = self::getAttributeInstance($property, EnumType::class);
             if ($enumAttr) {
                 $enumClass = $enumAttr->enumClass;
+                $possibleValues = array_column($enumClass::cases(), 'value');
 
-                if (!$value instanceof $enumClass) {
-                    throw new Exception("The '{$property->getName()}' field must be a valid Enum of {$enumClass}.");
+                if (!in_array($value, $possibleValues)) {
+                    throw new Exception("The '{$property->getName()}' field has an invalid Enum value.");
                 }
             }
         }
